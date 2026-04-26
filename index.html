@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IconForge | PNG, JPG, SVG to ICO Converter</title>
+    <meta
+      name="description"
+      content="Convert PNG, JPG, JPEG, WebP, BMP, GIF, and SVG images to ICO files directly in the browser."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="site-header">
+        <div class="brand-lockup">
+          <div class="brand-badge" aria-hidden="true">IF</div>
+          <div>
+            <p class="brand-name">IconForge</p>
+            <p class="brand-subtitle">Professional Image to ICO Converter</p>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="hero">
+          <p class="eyebrow">Browser-based conversion</p>
+          <h1>Create clean Windows icon files from common image formats.</h1>
+          <p class="hero-copy">
+            Upload an image, choose the export sizes, and download a multi-size
+            `.ico` file in one step.
+          </p>
+        </section>
+
+        <section class="card uploader-card">
+          <div
+            id="dropzone"
+            class="dropzone"
+            role="button"
+            tabindex="0"
+            aria-label="Select image"
+          >
+            <input id="fileInput" type="file" accept="image/*,.svg" hidden />
+            <div class="dropzone-mark" aria-hidden="true">ICO</div>
+            <h2>Select image</h2>
+            <p>Drag and drop a file here or click to browse.</p>
+          </div>
+
+          <div class="meta-grid">
+            <div class="meta-box">
+              <span class="meta-label">File name</span>
+              <p id="fileName" class="meta-value muted">No file selected</p>
+            </div>
+            <div class="meta-box">
+              <span class="meta-label">File type</span>
+              <p id="fileType" class="meta-value muted">Waiting for input</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card controls-card">
+          <div class="section-head">
+            <h2>Export sizes</h2>
+            <p>Select one or more sizes for the final `.ico` file.</p>
+          </div>
+
+          <div class="size-grid" id="sizeGrid">
+            <label class="size-pill"><input type="checkbox" value="16" checked />16 x 16</label>
+            <label class="size-pill"><input type="checkbox" value="24" checked />24 x 24</label>
+            <label class="size-pill"><input type="checkbox" value="32" checked />32 x 32</label>
+            <label class="size-pill"><input type="checkbox" value="48" checked />48 x 48</label>
+            <label class="size-pill"><input type="checkbox" value="64" checked />64 x 64</label>
+            <label class="size-pill"><input type="checkbox" value="128" checked />128 x 128</label>
+            <label class="size-pill"><input type="checkbox" value="256" checked />256 x 256</label>
+          </div>
+
+          <div class="button-row">
+            <button id="convertButton" class="button button-primary" disabled>
+              Download ICO
+            </button>
+            <button id="resetButton" class="button button-secondary" type="button">
+              Reset
+            </button>
+          </div>
+
+          <p id="status" class="status muted">Upload an image to begin.</p>
+
+          <div class="section-head export-preview-head">
+            <h2>Generated icon sizes</h2>
+            <p>These previews are rendered from the selected export sizes.</p>
+          </div>
+          <div id="exportPreviewGrid" class="export-preview-grid">
+            <div class="export-preview-empty">No export preview yet</div>
+          </div>
+        </section>
+
+        <section class="card preview-card">
+          <div class="section-head">
+            <h2>Preview</h2>
+            <p>Review the uploaded source image before export.</p>
+          </div>
+
+          <div class="preview-stage">
+            <img id="previewImage" alt="Preview" hidden />
+            <div id="previewPlaceholder" class="preview-placeholder">
+              Preview will appear here
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
